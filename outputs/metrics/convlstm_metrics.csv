@@ -1,0 +1,2 @@
+MAE,RMSE,R2,n_observed_test_cells,epochs,sequence_length
+60.960118881861376,69.47453055528943,-3.4015187901709005,20,50,7

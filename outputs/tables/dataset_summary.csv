@@ -1,0 +1,4 @@
+file,records,columns,date_min,date_max,missing_percent,duplicates,bands,crs,width,height,resolution,bounds,band_order_verified
+C:\Users\precimeasure\Documents\ChatGPT\TSRW 2\datasets\raw\cpcb\station_day.csv,3348.0,StationId | Date | PM2.5 | PM10 | NO | NO2 | NOx | NH3 | CO | SO2 | O3 | Benzene | Toluene | Xylene | AQI | AQI_Bucket | date | PM2.5_subindex | PM10_subindex | NO2_subindex | SO2_subindex | CO_subindex | O3_subindex | aqi_calculated | aqi_target | dominant_pollutant | aqi_category,2020-05-01,2020-05-31,15.579229169432274,0.0,,,,,,,
+C:\Users\precimeasure\Documents\ChatGPT\TSRW 2\datasets\raw\firms_may2020\fire_archive_M-C61_795123.csv,7280.0,,,,,,,,,,,,
+C:\Users\precimeasure\Downloads\India_May2020_Daily_TimeSeries_Stack.tif,,,,,,,155.0,EPSG:4326,324.0,356.0,"(0.08983152841195215, 0.08983152841195215)","BoundingBox(left=67.91263547943582, bottom=5.928880875188842, right=97.01805068490832, top=37.908904989843805)",True
