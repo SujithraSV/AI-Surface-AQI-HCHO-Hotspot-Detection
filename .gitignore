@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+tmp/
+datasets/raw/
+outputs/data/*.csv
+outputs/figures/*.png
+outputs/metrics/*.csv
+outputs/tables/*.csv
+outputs/models/
