@@ -69,3 +69,138 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+"""from pathlib import Path
+import pandas as pd
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "datasets"
+OUTPUT_DIR = ROOT / "outputs"
+
+OUTPUT_DIR.mkdir(exist_ok=True)
+
+
+def clean_dataframe(df):
+    """
+    #Basic cleaning required by the research methodology.
+"""
+
+    df = df.copy()
+
+    # Remove duplicate rows
+    df = df.drop_duplicates()
+
+    # Standardize column names
+    df.columns = (
+        df.columns
+        .str.strip()
+        .str.lower()
+        .str.replace(" ", "_")
+        .str.replace(".", "_")
+    )
+
+    # Convert possible date columns
+    date_candidates = ["date", "datetime", "timestamp"]
+
+    for col in date_candidates:
+        if col in df.columns:
+            df["date"] = pd.to_datetime(
+                df[col],
+                errors="coerce"
+            )
+            break
+
+    if "date" in df.columns:
+        df["date"] = df["date"].dt.floor("D")
+
+    # Convert numeric columns where possible
+    for col in df.columns:
+        if col not in ["date", "station", "city"]:
+            df[col] = pd.to_numeric(df[col], errors="ignore")
+
+    # Replace infinite values
+    df = df.replace([np.inf, -np.inf], np.nan)
+
+    return df
+
+
+def normalize_numeric(df, exclude=None):
+    """
+    #Min-Max normalization.
+"""
+
+    if exclude is None:
+        exclude = []
+
+    df = df.copy()
+
+    numeric_cols = df.select_dtypes(
+        include=[np.number]
+    ).columns
+
+    for col in numeric_cols:
+        if col in exclude:
+            continue
+
+        min_value = df[col].min()
+        max_value = df[col].max()
+
+        if pd.notna(min_value) and pd.notna(max_value):
+            if max_value != min_value:
+                df[col] = (
+                    (df[col] - min_value)
+                    / (max_value - min_value)
+                )
+
+    return df
+
+
+def main():
+
+    cpcb_file = DATA_DIR / "CPCB" / "cpcb_air_quality.csv"
+
+    if not cpcb_file.exists():
+        print(f"ERROR: CPCB file not found:")
+        print(cpcb_file)
+        return
+
+    print("Loading CPCB dataset...")
+
+    df = pd.read_csv(cpcb_file)
+
+    print("Original shape:", df.shape)
+
+    df = clean_dataframe(df)
+
+    print("After cleaning:", df.shape)
+
+    # Remove rows with no date
+    if "date" in df.columns:
+        df = df.dropna(subset=["date"])
+
+    # Fill numerical missing values with median
+    numeric_cols = df.select_dtypes(
+        include=[np.number]
+    ).columns
+
+    for col in numeric_cols:
+        df[col] = df[col].fillna(df[col].median())
+
+    # Sort chronologically
+    if "date" in df.columns:
+        df = df.sort_values("date")
+
+    output = OUTPUT_DIR / "cpcb_cleaned.csv"
+    df.to_csv(output, index=False)
+
+    print("\nSaved:")
+    print(output)
+
+    print("\nFinal shape:", df.shape)
+    print("\nColumns:")
+    print(df.columns.tolist())
+
+
+if __name__ == "__main__":
+    main()""" 
